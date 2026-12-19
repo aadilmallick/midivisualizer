@@ -73,15 +73,19 @@ export class ToneAudioEngine {
     return window.Tone.Frequency(midi, "midi").toNote();
   }
 
-  playNote(midi: number, velocity: number = 90): void {
+  playNote(midi: number, velocity: number = 90, duration?: number): void {
     if (this.isMuted || !window.Tone || !this.sampler || !this.isPianoLoaded)
       return;
 
     const note = this.midiToNote(midi);
-    const vel = Math.min(Math.max(velocity / 127, 0.1), 1);
+    const vel = Math.min(Math.max(velocity / 127, 0), 1);
 
     try {
-      this.sampler.triggerAttack(note, window.Tone.now(), vel);
+      if (duration !== undefined) {
+        this.sampler.triggerAttackRelease(note, duration, window.Tone.now(), vel);
+      } else {
+        this.sampler.triggerAttack(note, window.Tone.now(), vel);
+      }
     } catch {
       // Voice overlap protection
     }
@@ -93,7 +97,7 @@ export class ToneAudioEngine {
     const note = this.midiToNote(midi);
 
     try {
-      this.sampler.triggerRelease(note, window.Tone.now() + 0.1);
+      this.sampler.triggerRelease(note, window.Tone.now());
     } catch {
       // Voice stopped
     }
