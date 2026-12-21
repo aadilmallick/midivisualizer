@@ -52,7 +52,7 @@ export const renderMidiToWavBlob = async (
 
     for (const note of midiData.notes) {
       const toneNote = window.Tone!.Frequency(note.midi, "midi").toNote();
-      const velocity = Math.min(Math.max(note.velocity / 127, 0.1), 1);
+      const velocity = Math.min(Math.max(note.velocity / 127, 0), 1);
       sampler.triggerAttackRelease(
         toneNote,
         note.duration,

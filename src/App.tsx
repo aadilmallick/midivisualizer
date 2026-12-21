@@ -312,7 +312,7 @@ const App = () => {
         }
 
         if (isPlaying && note.time >= prevTimeSec && note.time < timeSec) {
-          audioSynth.current.playNote(note.midi, note.velocity);
+          audioSynth.current.playNote(note.midi, note.velocity, note.duration);
         }
 
         if (

@@ -24,8 +24,15 @@ export const pianoSamples: Record<string, string> = {
   C5: "C5.mp3",
   "D#5": "Ds5.mp3",
   "F#5": "Fs5.mp3",
+  A5: "A5.mp3",
+  C6: "C6.mp3",
+  "D#6": "Ds6.mp3",
+  "F#6": "Fs6.mp3",
   A6: "A6.mp3",
   C7: "C7.mp3",
+  "D#7": "Ds7.mp3",
+  "F#7": "Fs7.mp3",
+  A7: "A7.mp3",
   C8: "C8.mp3",
 };
 
